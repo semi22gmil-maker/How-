@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../includes/functions.php';require_admin();$s=$pdo->prepare('SELECT * FROM products WHERE id=?');$s->execute([(int)($_GET['id']??0)]);$product=$s->fetch();if(!$product)redirect('products.php');require __DIR__.'/product-editor.php';
